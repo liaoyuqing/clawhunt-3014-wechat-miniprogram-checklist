@@ -1,0 +1,26 @@
+# 提审自查清单交付 · AC 状态实测日志
+# 生成脚本：scripts/verify_delivery.py（每次运行重新测量，不是手写值）
+# 生成时间：2026-12-03 14:19:17
+# 字段：AC | 检查项 | 期望值 | 实测值 | 结论 | 证据文件
+AC1 | 自查项总数 | >= 20 | 24 | PASS | scripts/checklist_items.py
+AC1 | 覆盖方面数 | = 5 | 5 | PASS | scripts/checklist_items.py
+AC1 | 各方面项数 | 5 / 5 / 5 / 4 / 5 | 5 / 5 / 5 / 4 / 5 | PASS | scripts/checklist_items.py
+AC1 | 方面名称 | 基础信息/隐私/内容/功能/合规 | 基础信息/隐私/内容/功能/合规 | PASS | scripts/checklist_items.py
+AC2 | 三列（方法/标准/处理）非空 | 24 / 24 | 24 / 24 | PASS | scripts/checklist_items.py
+AC2 | 检查方法含具体操作路径（→） | 24 | 24 | PASS | scripts/checklist_items.py
+AC2 | 通过标准含量化判定（含数字） | >= 20 | 20 | PASS | scripts/checklist_items.py
+AC3 | Excel 可被 openpyxl 读回 | 可读 | 可读，工作表 使用说明,自查清单,统计 | PASS | checklist.xlsx
+AC3 | Excel 数据行数 | 24 | 24 | PASS | checklist.xlsx
+AC3 | 结论列下拉 通过/不通过/不适用 | 存在 | 存在 | PASS | checklist.xlsx
+AC3 | 勾选列下拉 ☐/☑ | 存在 | 存在 | PASS | checklist.xlsx
+AC3 | 勾选列默认 ☐（未勾选） | 24 | 24 | PASS | checklist.xlsx
+AC3 | 统计页「清单总项数」与数据源一致 | 24 | 24 | PASS | checklist.xlsx
+AC3 | 统计页「覆盖方面数」 | 5 | 5 | PASS | checklist.xlsx
+AC3 | Markdown 条目数 | 24 | 24 | PASS | checklist.md
+AC3 | Markdown 可勾选框数 | 24 | 24 | PASS | checklist.md
+AC3 | Markdown 声明总数 | 共 24 项 | 命中 | PASS | checklist.md
+卫生 | 无未脱敏手机号 | 0 | 0 | PASS | checklist.md + checklist.xlsx
+卫生 | 无密钥/令牌字样 | 0 | 0 | PASS | checklist.md + checklist.xlsx
+数据源自检 | 编号唯一/字段非空/计数一致 | 无问题 | 无问题 | PASS | scripts/checklist_items.py
+
+# 汇总：共 20 项，PASS 20，FAIL 0
